@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermal Fleece Socks | Snuggles</title>
+    <link rel="icon" type="image/png" href="https://cdn.orderonline.id/uploads/images_7068631764660292741.png">
+    <link rel="apple-touch-icon" href="https://cdn.orderonline.id/uploads/images_7068631764660292741.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #EE4D2D; /* Shopee Orange */
+            --text: #222;
+            --gray: #757575;
+            --bg: #f5f5f5;
+            --white: #fff;
+            --star-yellow: #ffc107; /* Standard Yellow for Stars */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --btn-gradient: linear-gradient(180deg, #ee4d2d 0%, #d73211 100%);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: var(--font-body); background: var(--bg); color: var(--text); padding-bottom: 80px; }
+        .container { max-width: 480px; margin: 0 auto; background: var(--white); min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.05); position: relative; }
+        
+        /* Product Gallery Swiper - FORCED HEIGHT FIX */
+        .product-swiper { width: 100%; height: 480px; background: #fff; }
+        .product-swiper .swiper-slide { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .product-swiper img { width: 100%; height: 100%; object-fit: cover; }
+        @media(max-width:480px) { .product-swiper { height: 100vw; } }
+        
+        /* Flash Sale Timer */
+        .flash-sale { 
+            background: linear-gradient(90deg, #ef3313 0%, #d71016 100%); 
+            color: #fff; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; 
+        }
+        .fs-left { display: flex; flex-direction: column; }
+        .fs-title { font-weight: 700; font-size: 1.1rem; font-style: italic; text-transform: uppercase; }
+        .fs-timer { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; }
+        .fs-box { background: #000; color: #fff; padding: 2px 4px; border-radius: 2px; font-weight: 700; min-width: 22px; text-align: center; }
+
+        /* Product Info */
+        .p-info { padding: 15px; border-bottom: 10px solid #f5f5f5; }
+        .p-price { font-size: 1.5rem; color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .p-price .old { font-size: 0.9rem; color: var(--gray); text-decoration: line-through; font-weight: 400; }
+        .p-name { font-size: 1.05rem; margin: 8px 0; font-weight: 500; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        
+        /* Shopee Specific Stats Layout */
+        .p-stats-row { display: flex; align-items: center; font-size: 0.85rem; color: #555; margin-top: 8px; }
+        .stat-item { padding: 0 10px; position: relative; display: flex; align-items: center; gap: 4px; }
+        .stat-item:first-child { padding-left: 0; color: var(--primary); }
+        .stat-item:not(:last-child)::after {
+            content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+            width: 1px; height: 12px; background: #ddd;
+        }
+        
+        /* Variants - SCROLLABLE HORIZONTAL (Fix 1) */
+        .variant-section { padding: 15px; border-bottom: 1px solid #f5f5f5; }
+        .section-label { font-weight: 600; margin-bottom: 10px; display: block; font-size: 0.95rem; }
+        
+        .v-grid { 
+            display: flex; 
+            overflow-x: auto; 
+            gap: 10px; 
+            padding-bottom: 5px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch; /* iOS Momentum */
+        }
+        .v-grid::-webkit-scrollbar { height: 4px; }
+        .v-grid::-webkit-scrollbar-thumb { background: #eee; border-radius: 4px; }
+
+        .v-card {
+            flex: 0 0 80px; /* Fixed width */
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            cursor: pointer;
+            overflow: hidden;
+            background: #fff;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .v-card img { width: 100%; height: 80px; object-fit: cover; display: block; }
+        .v-card.no-img { height: 40px; display: flex; align-items: center; justify-content: center; background: #f9f9f9; }
+        .v-card span { 
+            display: block; font-size: 0.75rem; text-align: center; padding: 4px 2px; 
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #333;
+        }
+        .v-card:hover { border-color: var(--primary); }
+        .v-card.active { border-color: var(--primary); background: #fff5f2; }
+        .v-card.active::after {
+            content: '✓'; position: absolute; top: 0; right: 0;
+            background: var(--primary); color: #fff; font-size: 8px;
+            padding: 1px 4px; border-bottom-left-radius: 4px;
+        }
+
+        /* Shop Info Section */
+        .shop-info { padding: 15px; border-bottom: 10px solid #f5f5f5; display: flex; align-items: center; gap: 12px; }
+        .shop-avatar { width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; object-fit: cover; }
+        .shop-details { display: flex; flex-direction: column; justify-content: center; }
+        .shop-name { font-weight: 600; font-size: 1rem; color: #000; }
+        .shop-active { font-size: 0.75rem; color: #757575; display: flex; align-items: center; gap: 4px; }
+        .shop-active::before { content: ""; width: 6px; height: 6px; background: #00bfa5; border-radius: 50%; display: inline-block; }
+
+        /* Delivery Guarantee (Updated: Clean) */
+        .delivery-bar { 
+            padding: 12px 15px; background: #fff; border-bottom: 10px solid #f5f5f5; 
+            display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #00bfa5;
+        }
+        .delivery-icon { font-size: 1.1rem; }
+        .delivery-text { color: #333; font-size: 0.85rem; }
+
+        /* Featured Gallery (Lifestyle) - Updated to Grid 2 Column */
+        .featured-gallery { padding: 15px; border-bottom: 1px solid #eee; }
+        .fg-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; /* 2 Columns */
+            gap: 8px; 
+        }
+        .fg-item { 
+            width: 100%; 
+            aspect-ratio: 1/1; /* Square images */
+            border-radius: 4px; 
+            overflow: hidden; 
+        }
+        .fg-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Accordions */
+        .accordion { border-bottom: 10px solid #f5f5f5; }
+        .acc-item { border-bottom: 1px solid #f5f5f5; }
+        .acc-header { 
+            padding: 15px; display: flex; justify-content: space-between; align-items: center; 
+            font-size: 0.95rem; color: #333; font-weight: 500; cursor: pointer; background: #fff;
+        }
+        .acc-header:hover { background: #fafafa; }
+        .acc-content { 
+            display: none; padding: 0 15px 15px 15px; font-size: 0.9rem; color: #555; line-height: 1.5; 
+            animation: slideDown 0.3s ease-out;
+        }
+        .acc-content.open { display: block; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Spec Table Style */
+        .spec-row { display: flex; margin-bottom: 8px; }
+        .spec-label { color: #888; width: 120px; flex-shrink: 0; font-size: 0.85rem; }
+        .spec-val { color: #333; font-size: 0.85rem; word-break: break-word; }
+
+        /* Reviews (Shopee Style) */
+        .review-section { padding: 15px; }
+        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .r-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .r-user { display: flex; gap: 10px; margin-bottom: 8px; }
+        .r-avatar { width: 32px; height: 32px; border-radius: 50%; background: #ddd; object-fit: cover; }
+        .r-meta div { font-size: 0.8rem; color: var(--gray); }
+        .r-rating { color: var(--star-yellow); font-size: 0.7rem; margin: 2px 0; display:flex; gap:2px; }
+        .r-text { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.4; white-space: pre-line; }
+        .r-media-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .r-media-item { aspect-ratio: 1; border-radius: 4px; overflow: hidden; position: relative; cursor: pointer; border: 1px solid #f0f0f0; }
+        .r-media-item img, .r-media-item video { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* Lightbox Custom */
+        .lightbox-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 9999; 
+            justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .lightbox-overlay.active { display: flex; opacity: 1; }
+        
+        .lightbox-content {
+            position: relative; width: 90%; max-width: 400px; 
+            background: transparent; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+        }
+        
+        .lightbox-media {
+            max-width: 100%; max-height: 70vh; 
+            border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            object-fit: contain; background: #000;
+        }
+        
+        .lightbox-close {
+            position: absolute; top: -40px; right: 0;
+            color: #fff; font-size: 24px; cursor: pointer;
+            width: 30px; height: 30px; text-align: center; line-height: 30px;
+            background: rgba(255,255,255,0.2); border-radius: 50%;
+        }
+
+        /* Order Confirmation Box - PROFESSIONAL UPDATE */
+        .order-confirm-box {
+            background: #f8f9fa; border: 1px solid #e9ecef;
+            color: #212529; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px;
+            display: none; /* Hidden by default */
+            align-items: center; gap: 15px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .oc-thumb { 
+            width: 56px; height: 56px; object-fit: cover; border-radius: 6px; 
+            background: #fff; border: 1px solid #eee; flex-shrink: 0;
+        }
+        .oc-content { flex: 1; min-width: 0; }
+        .oc-product-name { font-weight: 600; font-size: 0.95rem; line-height: 1.3; color: #000; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .oc-variant-name { font-size: 0.85rem; color: #555; background: #e9ecef; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+
+        /* Bottom Bar */
+        .bottom-bar { 
+            position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; 
+            background: #fff; padding: 10px; display: flex; gap: 10px; border-top: 1px solid #eee; z-index: 100;
+        }
+        .btn-buy { 
+            flex: 1; background: var(--btn-gradient); color: #fff; border: none; padding: 12px; 
+            border-radius: 4px; font-weight: 600; font-size: 1rem; cursor: pointer; text-align: center; text-decoration: none; 
+            box-shadow: 0 4px 6px rgba(238, 77, 45, 0.2);
+        }
+        .order-section { margin-top: 20px; padding: 20px; background: #fff; border-top: 10px solid #f5f5f5; padding-bottom: 80px; }
+
+        /* Social Proof */
+        .social-popup {
+            position: fixed; top: 80px; right: 10px; background: rgba(255,255,255,0.98);
+            padding: 10px 15px; border-radius: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            display: flex; align-items: center; gap: 10px; z-index: 999;
+            transform: translateX(120%); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90%;
+        }
+        .social-popup.show { transform: translateX(0); }
+        .sp-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .sp-info div { line-height: 1.2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Product Images 1:1 -->
+        <div class="swiper product-swiper">
+            <div class="swiper-wrapper" id="mainGallery">
+                <div class="swiper-slide"><video controls playsinline webkit-playsinline src="https://video.aliexpress-media.com/play/u/ae_sg_item/2207023510275/p/1/e/6/t/10301/4000083860821.mp4?from=chrome" style="width:100%; height:100%; object-fit:contain; background:#000;"></video></div><div class="swiper-slide"><img id="mainImage" src="https://ae-pic-a1.aliexpress-media.com/kf/Sa67b44f629f94d12ac48f96bf97354deM.jpg" alt="Main"></div><div class="swiper-slide"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S84c41e3d61204f13aa215e8633529ae6Z.jpg" alt="Gallery"></div><div class="swiper-slide"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S2f099d8b41174cec9b48dc32d4c6b86aH.jpg" alt="Gallery"></div><div class="swiper-slide"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sbc00b5f5b1674bcebbc3a720a88b8981t.jpg" alt="Gallery"></div><div class="swiper-slide"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sa293bebcf1a742f0a64a283acdf325f29.jpg" alt="Gallery"></div><div class="swiper-slide"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S8c974fefa6c645a49bcf21146bc4960bI.jpg" alt="Gallery"></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        
+        <!-- Flash Sale Bar -->
+        <div class="flash-sale">
+            <div class="fs-left">
+                <span class="fs-title">FLASH SALE</span>
+                <span style="font-size:0.75rem; opacity:0.9;">Stok Terbatas!</span>
+            </div>
+            <div class="fs-timer">
+                <span> FLASH SALE BERAKHIR</span>
+                <span class="fs-box" id="fs-h">00</span> :
+                <span class="fs-box" id="fs-m">00</span> :
+                <span class="fs-box" id="fs-s">00</span>
+            </div>
+        </div>
+        
+
+        <!-- Info -->
+        <div class="p-info">
+            <div class="p-price">
+                <span id="displayPrice">Rp 169.000</span>
+                <span class="old">Rp 225.000</span>
+            </div>
+            <h1 class="p-name">Thermal Fleece Socks</h1>
+            
+            <!-- Custom Shopee Stats -->
+            <div class="p-stats-row">
+                <div class="stat-item">
+                    <i class="fas fa-star" style="color:var(--star-yellow)"></i> 4.9
+                </div>
+                <div class="stat-item">
+                    <span style="color:#222; font-weight:500;">3.4RB</span> Penilaian
+                </div>
+                <div class="stat-item">
+                     <span style="color:#222; font-weight:500;">5.4RB+</span> Terjual
+                </div>
+            </div>
+        </div>
+
+        <!-- Variants (Horizontal Scroll) -->
+        
+        <div class="variant-section">
+            <span class="section-label">Pilihan: <span id="var-label" style="font-weight:400; color:var(--primary); margin-left:5px;">-</span></span>
+            <div class="v-grid">
+                
+                <div class="v-card active " 
+                    onclick="changeVariant(this, 'https://ae-pic-a1.aliexpress-media.com/kf/S84c41e3d61204f13aa215e8633529ae6Z.jpg', '', 'Brown')">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S84c41e3d61204f13aa215e8633529ae6Z.jpg"> 
+                    <span>Brown</span>
+                </div>
+                
+                <div class="v-card  " 
+                    onclick="changeVariant(this, 'https://cbu01.alicdn.com/img/ibank/O1CN01roZhch1yw5YvX1Sbq_!!2167386642-0-cib.jpg', '', 'Gray')">
+                    <img src="https://cbu01.alicdn.com/img/ibank/O1CN01roZhch1yw5YvX1Sbq_!!2167386642-0-cib.jpg"> 
+                    <span>Gray</span>
+                </div>
+                
+                <div class="v-card  " 
+                    onclick="changeVariant(this, 'https://ae01.alicdn.com/kf/S75ee92b5afd943e6b59c50d6e7c599290.jpg?width=800&height=1012&hash=1812', '', 'Pink')">
+                    <img src="https://ae01.alicdn.com/kf/S75ee92b5afd943e6b59c50d6e7c599290.jpg?width=800&height=1012&hash=1812"> 
+                    <span>Pink</span>
+                </div>
+                
+            </div>
+        </div>
+        
+
+        <!-- Shop Info (Placed Below Variants) -->
+        <div class="shop-info">
+             <img src="https://trysnuggles.com/cdn/shop/files/Add_a_subheading_500_x_200_px_500_x_500_px_500_x_150_px_1.png?v=1764346139&width=190" class="shop-avatar">
+             <div class="shop-details">
+                 <div class="shop-name">Snuggles</div>
+                 <div class="shop-active">Aktif 5 menit lalu</div>
+             </div>
+        </div>
+
+        <!-- Delivery Guarantee (Dynamic Date - Clean Version) -->
+        <div class="delivery-bar">
+            <i class="fas fa-truck-fast delivery-icon"></i>
+            <div>
+                <span style="display:block; font-weight:600; font-size:0.8rem; color:#00bfa5;">Garansi Tiba: <span id="deliveryDate">Memuat...</span></span>
+            </div>
+        </div>
+
+        <!-- Featured Gallery (Lifestyle - Grid 2 Column) -->
+        
+        <div class="featured-gallery">
+            <span class="section-label" style="margin-bottom:10px; display:block;">Galeri Lifestyle</span>
+            <div class="fg-grid">
+                
+                <div class="fg-item"><img src="https://cbu01.alicdn.com/img/ibank/O1CN01EN2MBN1yw5YzB84UO_!!2167386642-0-cib.jpg"></div>
+                
+                <div class="fg-item"><img src="https://cbu01.alicdn.com/img/ibank/O1CN0160OLFm1yw5YzB16Cd_!!2167386642-0-cib.jpg"></div>
+                
+            </div>
+        </div>
+        
+
+        <!-- ACCORDIONS (Dropdowns) -->
+        <div class="accordion">
+            <!-- 1. Panduan Ukuran (Toggleable) -->
+            
+
+            <!-- 2. Spesifikasi & Deskripsi -->
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <span>Spesifikasi & Deskripsi</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="acc-content">
+                    <div style="margin-bottom:15px; margin-top:10px;">
+                        <div class="spec-row" style="display:block; margin-bottom:2px;"><span class="spec-val" style="color:#333;">Snuggles provides comfort and warmth on cold days, transforming winter’s chill into cozy moments. With its soft features it delivers relaxation and a touch of luxury — perfect for snuggling at home or as a thoughtful gift.</span></div>
+                    </div>
+                    <hr style="border:0; border-top:1px dashed #eee; margin:15px 0;">
+                    <div style="white-space:pre-line;">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RICH FEATURES (New Section) -->
+        
+        <div class="p-info" style="border-bottom:10px solid #f5f5f5;">
+            <span class="section-label" style="margin-bottom:20px; display:block;">Fitur Unggulan</span>
+            
+            <div style="margin-bottom:25px;">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sa293bebcf1a742f0a64a283acdf325f29.jpg" style="width:100%; border-radius:8px; margin-bottom:10px;">
+                <div style="font-weight:700; font-size:0.95rem; margin-bottom:5px;">Kehangatan Optimal</div>
+                <div style="font-size:0.9rem; color:#555; line-height:1.5; white-space:pre-line;">Jaga kaki Anda tetap hangat dan nyaman, bahkan di suhu terdingin.</div>
+            </div>
+            
+            <div style="margin-bottom:25px;">
+                <img src="https://ae01.alicdn.com/kf/Sdd18b4d7fe2a4352b3a8a02ad39e322dr.jpg?width=797&height=583&hash=1380" style="width:100%; border-radius:8px; margin-bottom:10px;">
+                <div style="font-weight:700; font-size:0.95rem; margin-bottom:5px;">Kenyamanan Maksimal</div>
+                <div style="font-size:0.9rem; color:#555; line-height:1.5; white-space:pre-line;">Lapisan fleece super lembut memberikan sensasi memanjakan sepanjang hari.</div>
+            </div>
+            
+            <div style="margin-bottom:25px;">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S84c41e3d61204f13aa215e8633529ae6Z.jpg" style="width:100%; border-radius:8px; margin-bottom:10px;">
+                <div style="font-weight:700; font-size:0.95rem; margin-bottom:5px;">Kaki Tetap Kering</div>
+                <div style="font-size:0.9rem; color:#555; line-height:1.5; white-space:pre-line;">Material termal canggih menyerap kelembapan untuk mencegah kaki berkeringat dan bau.</div>
+            </div>
+            
+        </div>
+        
+
+        <!-- Reviews (Shopee Style) -->
+        <div class="review-section">
+            <div class="review-header">
+                <span class="section-label">Penilaian Produk</span>
+                <span style="color:var(--primary); font-size:0.9rem;">Lihat Semua ></span>
+            </div>
+            
+            
+            <div class="r-item">
+                <div class="r-user">
+                    <img src="https://i.pinimg.com/736x/8e/21/19/8e2119c8599f02c3dd865b908d5e0b4e.jpg" class="r-avatar">
+                    <div class="r-meta">
+                        <div>Siti Aminah</div>
+                        <div class="r-rating">
+                            <i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i>
+                        </div>
+                        <!-- Dynamic Date Placeholder -->
+                        <div style="margin-top:2px;" class="r-date-placeholder" data-idx="0">Memuat tanggal... | Variasi: All</div>
+                    </div>
+                </div>
+                <div class="r-text">Sumpah ini kaos kaki termal paling nyaman yang pernah saya pakai! Kaki jadi hangat banget meskipun di ruangan ber-AC dingin, bahannya juga lembut. Wajib punya sih!</div>
+                
+                <div class="r-media-grid">
+                    
+                        <div class="r-media-item" onclick="openLightbox('https://cdn-pri.vitals.app/phrev/97312997718/195727805-1764360996.6858.jpg')">
+                           <img src="https://cdn-pri.vitals.app/phrev/97312997718/195727805-1764360996.6858.jpg">
+                        </div>
+                    
+                </div>
+                
+            </div>
+            
+            <div class="r-item">
+                <div class="r-user">
+                    <img src="https://i.pinimg.com/736x/77/e7/0b/77e70bf22f803900063dcad6c9954075.jpg" class="r-avatar">
+                    <div class="r-meta">
+                        <div>Budi Santoso</div>
+                        <div class="r-rating">
+                            <i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i>
+                        </div>
+                        <!-- Dynamic Date Placeholder -->
+                        <div style="margin-top:2px;" class="r-date-placeholder" data-idx="1">Memuat tanggal... | Variasi: All</div>
+                    </div>
+                </div>
+                <div class="r-text">Saya beli buat dipakai hiking dan hasilnya luar biasa. Kaki tetap kering dan hangat sepanjang jalan, tidak bikin gatal juga. Kualitasnya memang sebanding dengan harga.</div>
+                
+                <div class="r-media-grid">
+                    
+                        <div class="r-media-item" onclick="openLightbox('https://cdn-pri.vitals.app/phrev/97312997718/195727769-1764361009.1848.jpg')">
+                           <img src="https://cdn-pri.vitals.app/phrev/97312997718/195727769-1764361009.1848.jpg">
+                        </div>
+                    
+                </div>
+                
+            </div>
+            
+            <div class="r-item">
+                <div class="r-user">
+                    <img src="https://i.pinimg.com/1200x/64/74/64/6474645933ab326cf9e59aa455ebc2d3.jpg" class="r-avatar">
+                    <div class="r-meta">
+                        <div>Nia Ramadhani</div>
+                        <div class="r-rating">
+                            <i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i><i class="fas fa-star" style="color:var(--star-yellow)"></i>
+                        </div>
+                        <!-- Dynamic Date Placeholder -->
+                        <div style="margin-top:2px;" class="r-date-placeholder" data-idx="2">Memuat tanggal... | Variasi: All</div>
+                    </div>
+                </div>
+                <div class="r-text">Pas banget buat traveling ke tempat dingin atau cuma buat santai di rumah. Modelnya juga tidak norak, jadi bisa tetap gaya sambil menjaga kaki tetap hangat. Puas banget pokoknya!</div>
+                
+                <div class="r-media-grid">
+                    
+                        <div class="r-media-item" onclick="openLightbox('https://cdn-pri.vitals.app/phrev/97312997718/195727789-1764361019.1364.jpg')">
+                           <img src="https://cdn-pri.vitals.app/phrev/97312997718/195727789-1764361019.1364.jpg">
+                        </div>
+                    
+                </div>
+                
+            </div>
+            
+        </div>
+        
+        <!-- Order Embed Container -->
+        <div id="orderForm" class="order-section">
+             <!-- Dynamic Variant Confirmation Box -->
+             <div id="variant-confirm" class="order-confirm-box">
+                <img id="vc-img" src="https://ae-pic-a1.aliexpress-media.com/kf/Sa67b44f629f94d12ac48f96bf97354deM.jpg" class="oc-thumb">
+                <div class="oc-content">
+                   <div class="oc-product-name">Thermal Fleece Socks</div>
+                   <div class="oc-variant-name" id="vc-name">-</div>
+                </div>
+                <i class="fas fa-check-circle" style="color:#28a745; font-size:1.2rem;"></i>
+             </div>
+
+             <h3 class="section-label" style="text-align:center; margin-bottom:15px;">Formulir Pemesanan</h3>
+             <!-- OrderOnline Embed Code - v8.0.2 --> <div class="ooef"> <form class="orderonline-embed-form" data-username="mila" data-product-slug="thermal-fleece-socks" data-product-id="6944378854a7f336290b18f7" id="oo-embed-form-thermal-fleece-socks-9473" data-origin="orderonline"> <div class="ooef-loader"><style>.ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}@keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}@-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}.ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}.ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}.ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}@-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}@keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}</style><div aria-live="polite" role="status"><div>Loading...</div></div></div> </form> </div> <script> if (typeof xLogError != 'function') { var xLogError = function (error) { var req = new XMLHttpRequest(); var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack }); var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error'; req.open('POST', 'https://api.orderonline.id/log', true); req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded'); req.send(params); }; } try { if (typeof xEmbedScript != 'function') { var xEmbedScript = function () { !function(w, d, e, v, id, t, s) { if (d.getElementById(id)) return; t = d.createElement(e);t.async = !0;t.src = v;t.id = id; s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.2', 'oo-embed-js'); }; } if (typeof xEmbedInit != 'function') { var xEmbedInit = function (w, n) { if (w.ooe) return; n = w.ooe = function() { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!w._ooe) w._ooe = n; n.push = n;n.loaded = !0;n.version = '8.0.2';n.queue = []; }; } xEmbedInit(window); ooe('setup', 'redirect', 'https://mila.orderonline.id'); ooe('init', '5f1a7b8fa9bf807da24d83bb', '6944378854a7f336290b18f7', '6944378854a7f336290b18f8', 'oo-embed-form-thermal-fleece-socks-9473', {"mode":"page","action":"Klik untuk pemesanan","title":"Form Pemesanan","triggerPixel":false,"triggerGtm":false}); if (!window.jQuery) { !function(w, d, e, v, id, t, s) { if (d.getElementById(id)) return; t = d.createElement(e);t.async = !0;t.src = v;t.id = id; t.addEventListener('load', xEmbedScript); s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery'); } else { xEmbedScript(); } } catch (e) { xLogError(e); throw e; } </script> <!-- End OrderOnline Embed Code -->
+        </div>
+
+        <div class="bottom-bar">
+            <a href="#orderForm" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})" class="btn-buy">
+                Beli Sekarang
+            </a>
+        </div>
+        
+        
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="lightbox-overlay" onclick="if(event.target === this) closeLightbox()">
+            <div class="lightbox-content">
+                <div class="lightbox-close" onclick="closeLightbox()">&times;</div>
+                <img id="lb-img" class="lightbox-media" style="display:none">
+                <video id="lb-vid" class="lightbox-media" controls style="display:none"></video>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Init Product Swiper - FORCED HEIGHT FIX
+        const swiper = new Swiper('.product-swiper', {
+            pagination: { el: '.swiper-pagination' },
+            loop: false, 
+            autoHeight: false, // Disabled autoHeight for image fix
+            // Optimized touch settings for native app feel
+            speed: 500,
+            resistance: true,
+            resistanceRatio: 0.85,
+            touchRatio: 1,
+            touchStartPreventDefault: false, // Critical for video touch
+            on: {
+                // FORCE Pause video when sliding away
+                slideChange: function () {
+                    const videos = document.querySelectorAll('video');
+                    videos.forEach(v => v.pause());
+                    const iframes = document.querySelectorAll('iframe');
+                    iframes.forEach(i => {
+                         const src = i.src;
+                         i.src = src; 
+                    });
+                }
+            }
+        });
+
+        // 1. DYNAMIC DATE LOGIC (Delivery Guarantee)
+        function updateDeliveryDate() {
+            const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+            const today = new Date();
+            
+            // Start: Today + 3 days
+            const startDate = new Date(today);
+            startDate.setDate(today.getDate() + 3);
+            
+            // End: Today + 5 days
+            const endDate = new Date(today);
+            endDate.setDate(today.getDate() + 5);
+
+            const startStr = startDate.getDate();
+            const endStr = endDate.getDate();
+            const monthStr = months[endDate.getMonth()]; // Use end month
+
+            const dateString = startStr + " - " + endStr + " " + monthStr;
+            const el = document.getElementById('deliveryDate');
+            if(el) el.innerText = dateString;
+        }
+        updateDeliveryDate();
+
+        // 2. DYNAMIC REVIEW DATES
+        function updateReviewDates() {
+            const dateEls = document.querySelectorAll('.r-date-placeholder');
+            dateEls.forEach((el, index) => {
+                const d = new Date();
+                // Randomize 0 to 4 days ago
+                d.setDate(d.getDate() - Math.floor(Math.random() * 5)); 
+                
+                const year = d.getFullYear();
+                const month = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                
+                const formattedDate = year + '-' + month + '-' + day;
+                const originalText = el.innerHTML.split('|')[1] || '';
+                el.innerHTML = formattedDate + ' | ' + originalText;
+            });
+        }
+        updateReviewDates();
+
+        // 3. ACCORDION TOGGLE logic
+        function toggleAcc(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.className = 'fas fa-chevron-down';
+            } else {
+                content.classList.add('open');
+                icon.className = 'fas fa-chevron-up';
+            }
+        }
+
+        const defaultPrice = 169000;
+        
+        // Variant Switching Logic (Responsive + Dynamic Price + Order Box Update)
+        function changeVariant(btn, imageUrl, price, name) {
+            document.querySelectorAll('.v-card').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Update Label
+            const label = document.getElementById('var-label');
+            if(label) label.innerText = name;
+
+            // Update Price
+            const priceEl = document.getElementById('displayPrice');
+            if(price && priceEl) {
+                priceEl.innerText = 'Rp ' + parseInt(price).toLocaleString('id-ID');
+            } else if(priceEl) {
+                 priceEl.innerText = 'Rp ' + defaultPrice.toLocaleString('id-ID');
+            }
+
+            // Update Image
+            if(imageUrl) {
+                const mainImg = document.getElementById('mainImage');
+                if(mainImg) {
+                   mainImg.src = imageUrl;
+                   const hasVideo = true;
+                   swiper.slideTo(hasVideo ? 1 : 0);
+                }
+            }
+
+            // Update Variant Confirmation Box
+            const box = document.getElementById('variant-confirm');
+            const boxName = document.getElementById('vc-name');
+            const boxImg = document.getElementById('vc-img');
+            
+            if(box && boxName) {
+                box.style.display = 'flex';
+                boxName.innerText = name;
+                if(boxImg && imageUrl) boxImg.src = imageUrl;
+            }
+        }
+        
+        // Lightbox Logic
+        function openLightbox(url) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lb-img');
+            const vid = document.getElementById('lb-vid');
+            
+            img.style.display = 'none';
+            vid.style.display = 'none';
+            vid.pause();
+            
+            lb.classList.add('active');
+            
+            if (url.includes('.mp4')) {
+                vid.src = url;
+                vid.style.display = 'block';
+                vid.play();
+            } else {
+                img.src = url;
+                img.style.display = 'block';
+            }
+        }
+        
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('active');
+            const vid = document.getElementById('lb-vid');
+            vid.pause();
+            vid.src = "";
+        }
+
+        // Timer Logic
+        
+        function startTimer(duration) {
+            let timer = duration * 60;
+            const h = document.getElementById('fs-h');
+            const m = document.getElementById('fs-m');
+            const s = document.getElementById('fs-s');
+            
+            setInterval(function () {
+                let hours = parseInt(timer / 3600, 10);
+                let minutes = parseInt((timer % 3600) / 60, 10);
+                let seconds = parseInt(timer % 60, 10);
+
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                if(h) h.textContent = hours;
+                if(m) m.textContent = minutes;
+                if(s) s.textContent = seconds;
+
+                if (--timer < 0) {
+                    timer = duration * 60;
+                }
+            }, 1000);
+        }
+        startTimer(150);
+        
+
+        // Social Proof Logic
+        
+    </script>
+</body>
+</html>
